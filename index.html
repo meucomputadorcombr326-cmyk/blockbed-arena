@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>BlockBed Arena</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #2aa9d6; }
+    /* O jogo ocupa todo o iframe do portal, em qualquer tamanho. */
+    #unity-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
+    #loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 22px; background: linear-gradient(#4cc3ec, #1f86c4); color: #fff; font: 800 clamp(28px, 6vw, 56px) system-ui, sans-serif;
+      text-align: center; user-select: none; }
+    #bar { width: min(60vw, 420px); height: 18px; padding: 4px; border-radius: 14px; background: rgba(0, 0, 0, .3); }
+    #fill { width: 0; height: 100%; border-radius: 10px; background: #ffc81e; transition: width .2s; }
+    #message { font-size: 16px; font-weight: 600; min-height: 20px; padding: 0 20px; }
+  </style>
+</head>
+<body>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <div id="loading">
+    <div>BlockBed Arena</div>
+    <div id="bar"><div id="fill"></div></div>
+    <div id="message"></div>
+  </div>
+  <script src="Build/21144046b593853d573625115eb429ea.loader.js"></script>
+  <script>
+    var message = document.getElementById("message");
+    createUnityInstance(document.getElementById("unity-canvas"), {
+      dataUrl: "Build/1267bc31ff7734f02605eb84f25e2cc0.data",
+      frameworkUrl: "Build/c4fc3bb6aa16f46dd6397d177861a32a.framework.js",
+      codeUrl: "Build/aee513760f9cd7e22691bd308f86fda8.wasm",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "DefaultCompany",
+      productName: "BlockBed Arena",
+      productVersion: "0.1.0",
+      // Telas de densidade alta custariam até 9x mais pixels, sem ganho visível.
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5)
+    }, function (progress) {
+      document.getElementById("fill").style.width = (100 * progress) + "%";
+    }).then(function () {
+      document.getElementById("loading").remove();
+    }).catch(function (error) {
+      message.textContent = "Could not load the game. Please reload the page.";
+      console.error(error);
+    });
+  </script>
+</body>
+</html>
